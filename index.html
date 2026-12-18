@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Dukes of Hazzard — General Lee Streamer</title>
+  <style>
+    :root {
+      --bg: #14110f;
+      --panel: #211b17;
+      --panel-hover: #2f251e;
+      --hemi-orange: #f25c05;
+      --hemi-bright: #ff7726;
+      --hemi-dark: #b83d00;
+      --sheriff-gold: #e6b422;
+      --chrome: #d6d9de;
+      --text: #faf6f0;
+      --muted: #b5a99a;
+      --border: #3d3128;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at top right, rgba(242, 92, 5, 0.14), transparent 45%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 8px
+        );
+      color: var(--text);
+      font-family: "Trebuchet MS", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.4;
+      padding: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(135deg, var(--hemi-orange) 0%, var(--hemi-dark) 100%);
+      border: 3px solid var(--chrome);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 18%;
+      width: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      transform: skewX(-22deg);
+      pointer-events: none;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: calc(18% + 30px);
+      width: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      transform: skewX(-22deg);
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 1;
+    }
+
+    .roof-flag {
+      width: 74px;
+      height: 46px;
+      border: 2.5px solid #fff;
+      outline: 2px solid #111;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .door-number {
+      background: #111;
+      color: #fff;
+      border: 3px solid #fff;
+      outline: 2px solid #111;
+      font-family: "Arial Black", Impact, sans-serif;
+      font-weight: 900;
+      font-size: 1.75rem;
+      padding: 4px 14px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 #000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+      transform: skewX(-8deg);
+    }
+
+    h1 {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
+    }
+
+    .subtitle {
+      color: #ffe8d6;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      z-index: 1;
+    }
+
+    button {
+      background: var(--panel);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    header button {
+      background: rgba(20, 17, 15, 0.88);
+      border-color: var(--chrome);
+      color: #fff;
+    }
+
+    button:hover, button:focus {
+      background: var(--panel-hover);
+      border-color: var(--sheriff-gold);
+      box-shadow: 0 0 0 3px rgba(230, 180, 34, 0.35);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    button.active {
+      background: linear-gradient(180deg, var(--hemi-bright) 0%, var(--hemi-orange) 100%);
+      border-color: #fff;
+      color: #fff;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .horn-btn {
+      background: var(--sheriff-gold) !important;
+      color: #14110f !important;
+      border-color: #fff !important;
+    }
+
+    .horn-btn:hover, .horn-btn:focus {
+      background: #ffd147 !important;
+    }
+
+    .player-section {
+      background: #000;
+      border: 3px solid var(--hemi-orange);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    video {
+      width: 100%;
+      max-height: 62vh;
+      display: block;
+      background: #000;
+    }
+
+    .now-playing-bar {
+      background: linear-gradient(90deg, #241c17 0%, #1a1410 100%);
+      border-top: 2px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .now-playing-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--sheriff-gold);
+    }
+
+    .cb-tag {
+      display: inline-block;
+      background: var(--hemi-orange);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-right: 8px;
+      letter-spacing: 0.8px;
+      vertical-align: middle;
+    }
+
+    .season-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .season-tabs button {
+      flex: 1 1 115px;
+      text-align: center;
+      padding: 12px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .status-box {
+      background: var(--panel);
+      border: 2px dashed var(--hemi-orange);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .episode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 12px;
+    }
+
+    .ep-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 14px 16px;
+      gap: 5px;
+      border-left: 5px solid var(--hemi-orange);
+    }
+
+    .ep-btn.active {
+      border-left-color: var(--sheriff-gold);
+    }
+
+    .ep-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--sheriff-gold);
+    }
+
+    .ep-btn.active .ep-num {
+      color: #fff;
+    }
+
+    .ep-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .ep-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .ep-btn.active .ep-meta {
+      color: #fff0e6;
+    }
+
+    .id-editor {
+      margin-top: 26px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .id-editor summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--sheriff-gold);
+    }
+
+    .id-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .id-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85rem;
+    }
+
+    .id-field input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="door-number">01</div>
+      <svg class="roof-flag" viewBox="0 0 150 90" xmlns="http://www.w3.org/2000/svg" aria-label="General Lee Roof Flag">
+        <rect width="150" height="90" fill="#bf0a30"/>
+        <path d="M-15,-9 L165,99 M165,-9 L-15,99" stroke="#ffffff" stroke-width="20"/>
+        <path d="M-15,-9 L165,99 M165,-9 L-15,99" stroke="#002868" stroke-width="13"/>
+        <g fill="#ffffff">
+          <polygon points="75,38 76.8,43.2 82.2,43.2 77.8,46.4 79.4,51.6 75,48.4 70.6,51.6 72.2,46.4 67.8,43.2 73.2,43.2"/>
+          <polygon points="53,24.8 54.5,29.1 59,29.1 55.4,31.8 56.7,36.1 53,33.4 49.3,36.1 50.6,31.8 47,29.1 51.5,29.1"/>
+          <polygon points="31,11.6 32.5,15.9 37,15.9 33.4,18.6 34.7,22.9 31,20.2 27.3,22.9 28.6,18.6 25,15.9 29.5,15.9"/>
+          <polygon points="9, -1.6 10.5,2.7 15,2.7 11.4,5.4 12.7,9.7 9,7 5.3,9.7 6.6,5.4 3,2.7 7.5,2.7"/>
+          <polygon points="97,51.2 98.5,55.5 103,55.5 99.4,58.2 100.7,62.5 97,59.8 93.3,62.5 94.6,58.2 91,55.5 95.5,55.5"/>
+          <polygon points="119,64.4 120.5,68.7 125,68.7 121.4,71.4 122.7,75.7 119,73 115.3,75.7 116.6,71.4 113,68.7 117.5,68.7"/>
+          <polygon points="141,77.6 142.5,81.9 147,81.9 143.4,84.6 144.7,88.9 141,86.2 137.3,88.9 138.6,84.6 135,81.9 139.5,81.9"/>
+          <polygon points="97,24.8 98.5,29.1 103,29.1 99.4,31.8 100.7,36.1 97,33.4 93.3,36.1 94.6,31.8 91,29.1 95.5,29.1"/>
+          <polygon points="119,11.6 120.5,15.9 125,15.9 121.4,18.6 122.7,22.9 119,20.2 115.3,22.9 116.6,18.6 113,15.9 117.5,15.9"/>
+          <polygon points="141,-1.6 142.5,2.7 147,2.7 143.4,5.4 144.7,9.7 141,7 137.3,9.7 138.6,5.4 135,2.7 139.5,2.7"/>
+          <polygon points="53,51.2 54.5,55.5 59,55.5 55.4,58.2 56.7,62.5 53,59.8 49.3,62.5 50.6,58.2 47,55.5 51.5,55.5"/>
+          <polygon points="31,64.4 32.5,68.7 37,68.7 33.4,71.4 34.7,75.7 31,73 27.3,75.7 28.6,71.4 25,68.7 29.5,68.7"/>
+          <polygon points="9,77.6 10.5,81.9 15,81.9 11.4,84.6 12.7,88.9 9,86.2 5.3,88.9 6.6,84.6 3,81.9 7.5,81.9"/>
+        </g>
+      </svg>
+      <div>
+        <h1>The Dukes of Hazzard</h1>
+        <div class="subtitle">Hazzard County Theater • General Lee Edition</div>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <button class="horn-btn" onclick="playDixieHorn()">📯 Dixie Horn</button>
+      <button id="prevBtn" onclick="playAdjacent(-1)">⏮ Prev</button>
+      <button id="nextBtn" onclick="playAdjacent(1)">Next ⏭</button>
+      <button id="autoPlayBtn" class="active" onclick="toggleAutoPlay()">Auto-Play: ON</button>
+    </div>
+  </header>
+
+  <section class="player-section">
+    <video id="videoPlayer" controls playsinline preload="metadata"></video>
+    <div class="now-playing-bar">
+      <div class="now-playing-title" id="nowPlaying">
+        <span class="cb-tag">CB CH. 19</span>Pick a season and episode below, good buddy!
+      </div>
+      <div class="subtitle" style="text-shadow:none; color: var(--muted);">
+        Click Fullscreen [ ] on the video player bar once playing
+      </div>
+    </div>
+  </section>
+
+  <nav class="season-tabs" id="seasonTabs"></nav>
+
+  <div id="statusBox" class="status-box" style="display:none;"></div>
+  <main class="episode-grid" id="episodeGrid"></main>
+
+  <details class="id-editor">
+    <summary>⚙️ Hazzard Garage: Edit Internet Archive Season Item IDs</summary>
+    <div class="id-grid" id="idGrid"></div>
+    <div style="margin-top: 12px; display: flex; gap: 10px;">
+      <button onclick="saveCustomIds()">Save & Reload Season</button>
+      <button onclick="resetCustomIds()">Reset Defaults</button>
+    </div>
+  </details>
+
+  <script>
+    const DEFAULT_SEASONS = {
+      1: "the-dukes-of-hazzard-s1",
+      2: "the-dukes-of-hazzard-s2",
+      3: "the-dukes-of-hazzard-s3",
+      4: "the-dukes-of-hazzard-s4",
+      5: "the-dukes-of-hazzard-s5",
+      6: "the-dukes-of-hazzard-s6",
+      7: "the-dukes-of-hazzard-s7"
+    };
+
+    const STORAGE_KEY = "dukes_player_state_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if (!state.seasonIds) state.seasonIds = { ...DEFAULT_SEASONS };
+    if (typeof state.autoPlay !== "boolean") state.autoPlay = true;
+    if (!state.currentSeason) state.currentSeason = 1;
+    if (!state.progress) state.progress = {};
+
+    let currentEpisodes = [];
+    let currentIndex = -1;
+
+    const video = document.getElementById("videoPlayer");
+    const nowPlaying = document.getElementById("nowPlaying");
+    const statusBox = document.getElementById("statusBox");
+    const episodeGrid = document.getElementById("episodeGrid");
+    const seasonTabs = document.getElementById("seasonTabs");
+
+    function playDixieHorn() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [
+        { f: 392.00, t: 0.00, d: 0.13 },
+        { f: 329.63, t: 0.14, d: 0.13 },
+        { f: 261.63, t: 0.28, d: 0.24 },
+        { f: 261.63, t: 0.54, d: 0.24 },
+        { f: 261.63, t: 0.80, d: 0.13 },
+        { f: 293.66, t: 0.94, d: 0.13 },
+        { f: 329.63, t: 1.08, d: 0.13 },
+        { f: 349.23, t: 1.22, d: 0.13 },
+        { f: 392.00, t: 1.36, d: 0.24 },
+        { f: 392.00, t: 1.62, d: 0.24 },
+        { f: 392.00, t: 1.88, d: 0.24 },
+        { f: 329.63, t: 2.14, d: 0.38 }
+      ];
+
+      notes.forEach(n => {
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc1.type = "sawtooth";
+        osc2.type = "triangle";
+        osc1.frequency.setValueAtTime(n.f, ctx.currentTime + n.t);
+        osc2.frequency.setValueAtTime(n.f * 1.004, ctx.currentTime + n.t);
+
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + n.t);
+        gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + n.t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.t + n.d);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(ctx.currentTime + n.t);
+        osc2.start(ctx.currentTime + n.t);
+        osc1.stop(ctx.currentTime + n.t + n.d + 0.02);
+        osc2.stop(ctx.currentTime + n.t + n.d + 0.02);
+      });
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderSeasonTabs() {
+      seasonTabs.innerHTML = "";
+      for (let s = 1; s <= 7; s++) {
+        const btn = document.createElement("button");
+        btn.textContent = `Season ${s}`;
+        if (s === state.currentSeason) btn.classList.add("active");
+        btn.onclick = () => loadSeason(s, false);
+        seasonTabs.appendChild(btn);
+      }
+    }
+
+    function renderIdEditor() {
+      const grid = document.getElementById("idGrid");
+      grid.innerHTML = "";
+      for (let s = 1; s <= 7; s++) {
+        const wrap = document.createElement("div");
+        wrap.className = "id-field";
+        wrap.innerHTML = `
+          <label for="sid-${s}">Season ${s} Archive Identifier</label>
+          <input id="sid-${s}" type="text" value="${state.seasonIds[s] || ""}" />
+        `;
+        grid.appendChild(wrap);
+      }
+    }
+
+    function saveCustomIds() {
+      for (let s = 1; s <= 7; s++) {
+        const val = document.getElementById(`sid-${s}`).value.trim();
+        if (val) state.seasonIds[s] = val;
+      }
+      saveState();
+      loadSeason(state.currentSeason, false);
+    }
+
+    function resetCustomIds() {
+      state.seasonIds = { ...DEFAULT_SEASONS };
+      saveState();
+      renderIdEditor();
+      loadSeason(state.currentSeason, false);
+    }
+
+    function toggleAutoPlay() {
+      state.autoPlay = !state.autoPlay;
+      saveState();
+      updateAutoPlayBtn();
+    }
+
+    function updateAutoPlayBtn() {
+      const btn = document.getElementById("autoPlayBtn");
+      btn.textContent = `Auto-Play: ${state.autoPlay ? "ON" : "OFF"}`;
+      btn.classList.toggle("active", state.autoPlay);
+    }
+
+    async function loadSeason(seasonNum, autoResume) {
+      state.currentSeason = seasonNum;
+      saveState();
+      renderSeasonTabs();
+
+      const itemId = state.seasonIds[seasonNum];
+      episodeGrid.innerHTML = "";
+      statusBox.style.display = "block";
+      statusBox.textContent = `Revving up Season ${seasonNum} from Internet Archive...`;
+
+      try {
+        const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(itemId)}`);
+        if (!res.ok) throw new Error("Archive item not found");
+        const data = await res.json();
+
+        if (!data.files || !Array.isArray(data.files)) {
+          throw new Error("No files found for this Archive item ID");
+        }
+
+        let mp4s = data.files.filter(f => {
+          if (!f.name || !f.name.toLowerCase().endsWith(".mp4")) return false;
+          const len = parseFloat(f.length || "0");
+          const sizeMB = parseFloat(f.size || "0") / (1024 * 1024);
+          if (len > 0) return len >= 2200 && len <= 4000;
+          return sizeMB >= 180 && sizeMB <= 500;
+        });
+
+        mp4s.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+        if (mp4s.length === 0) {
+          statusBox.innerHTML = `No individual episode MP4s matched for <strong>${itemId}</strong>.<br>Open <em>Hazzard Garage: Edit Internet Archive Season Item IDs</em> below to verify the Season ${seasonNum} URL slug from archive.org.`;
+          return;
+        }
+
+        currentEpisodes = mp4s.map((f, idx) => {
+          const mins = f.length ? Math.round(parseFloat(f.length) / 60) : null;
+          return {
+            epNum: idx + 1,
+            fileName: f.name,
+            duration: mins ? `${mins} min` : "MP4",
+            url: `https://archive.org/download/${encodeURIComponent(itemId)}/${f.name.split("/").map(encodeURIComponent).join("/")}`
+          };
+        });
+
+        statusBox.style.display = "none";
+        renderEpisodes();
+
+        if (autoResume && typeof state.lastEpisodeIdx === "number" && currentEpisodes[state.lastEpisodeIdx]) {
+          playEpisode(state.lastEpisodeIdx, false);
+        }
+      } catch (err) {
+        statusBox.innerHTML = `Could not load Season ${seasonNum} (<strong>${itemId}</strong>).<br>Check your Wi-Fi or update the Season ${seasonNum} Archive ID in Hazzard Garage below.`;
+      }
+    }
+
+    function renderEpisodes() {
+      episodeGrid.innerHTML = "";
+      currentEpisodes.forEach((ep, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "ep-btn";
+        if (idx === currentIndex && state.playingSeason === state.currentSeason) {
+          btn.classList.add("active");
+        }
+        const savedSec = state.progress[ep.url] || 0;
+        const resumeNote = savedSec > 15 ? ` • Resume ${formatTime(savedSec)}` : "";
+
+        btn.innerHTML = `
+          <span class="ep-num">★ Season ${state.currentSeason} • Episode ${ep.epNum}</span>
+          <span class="ep-name">Episode ${ep.epNum}</span>
+          <span class="ep-meta">${ep.duration}${resumeNote}</span>
+        `;
+        btn.onclick = () => playEpisode(idx, true);
+        episodeGrid.appendChild(btn);
+      });
+    }
+
+    function playEpisode(idx, shouldPlay) {
+      const ep = currentEpisodes[idx];
+      if (!ep) return;
+
+      currentIndex = idx;
+      state.playingSeason = state.currentSeason;
+      state.lastEpisodeIdx = idx;
+      saveState();
+
+      video.src = ep.url;
+      nowPlaying.innerHTML = `<span class="cb-tag">ON AIR</span>Season ${state.currentSeason}, Episode ${ep.epNum} (${ep.fileName})`;
+
+      const savedTime = state.progress[ep.url] || 0;
+      video.onloadedmetadata = () => {
+        if (savedTime > 15 && savedTime < video.duration - 30) {
+          video.currentTime = savedTime;
+        }
+        if (shouldPlay) video.play().catch(() => {});
+      };
+
+      renderEpisodes();
+    }
+
+    function playAdjacent(delta) {
+      if (!currentEpisodes.length) return;
+      const next = currentIndex + delta;
+      if (next >= 0 && next < currentEpisodes.length) {
+        playEpisode(next, true);
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    video.addEventListener("timeupdate", () => {
+      if (currentIndex >= 0 && currentEpisodes[currentIndex]) {
+        state.progress[currentEpisodes[currentIndex].url] = Math.floor(video.currentTime);
+        if (Math.floor(video.currentTime) % 10 === 0) saveState();
+      }
+    });
+
+    video.addEventListener("ended", () => {
+      if (currentIndex >= 0 && currentEpisodes[currentIndex]) {
+        delete state.progress[currentEpisodes[currentIndex].url];
+        saveState();
+      }
+      if (state.autoPlay) {
+        playAdjacent(1);
+      }
+    });
+
+    updateAutoPlayBtn();
+    renderIdEditor();
+    loadSeason(state.currentSeason, true);
+  </script>
+</body>
+</html>
