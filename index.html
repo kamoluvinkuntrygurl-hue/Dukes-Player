@@ -636,9 +636,57 @@
 
     const dixieAudio = new Audio("assets/dixie.mp3");
 
+    const dixieAudio = new Audio("assets/dixie.mp3");
+
+    function playDixieHornFallback() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [
+        { f: 392.00, t: 0.00, d: 0.13 },
+        { f: 329.63, t: 0.14, d: 0.13 },
+        { f: 261.63, t: 0.28, d: 0.24 },
+        { f: 261.63, t: 0.54, d: 0.24 },
+        { f: 261.63, t: 0.80, d: 0.13 },
+        { f: 293.66, t: 0.94, d: 0.13 },
+        { f: 329.63, t: 1.08, d: 0.13 },
+        { f: 349.23, t: 1.22, d: 0.13 },
+        { f: 392.00, t: 1.36, d: 0.24 },
+        { f: 392.00, t: 1.62, d: 0.24 },
+        { f: 392.00, t: 1.88, d: 0.24 },
+        { f: 329.63, t: 2.14, d: 0.38 }
+      ];
+
+      notes.forEach(n => {
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc1.type = "sawtooth";
+        osc2.type = "triangle";
+        osc1.frequency.setValueAtTime(n.f, ctx.currentTime + n.t);
+        osc2.frequency.setValueAtTime(n.f * 1.004, ctx.currentTime + n.t);
+
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + n.t);
+        gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + n.t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.t + n.d);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(ctx.currentTime + n.t);
+        osc2.start(ctx.currentTime + n.t);
+        osc1.stop(ctx.currentTime + n.t + n.d + 0.02);
+        osc2.stop(ctx.currentTime + n.t + n.d + 0.02);
+      });
+    }
+
     function playDixieHorn() {
       dixieAudio.currentTime = 0;
-      dixieAudio.play().catch(() => {});
+      dixieAudio.play().catch(() => {
+        playDixieHornFallback();
+      });
     }
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
