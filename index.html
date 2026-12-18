@@ -454,6 +454,170 @@
       7: "the-dukes-of-hazzard-s7"
     };
 
+    const EPISODE_TITLES = {
+      1: [
+        "One Armed Bandits",
+        "Daisy's Song",
+        "Mary Kaye's Baby",
+        "Repo Men",
+        "High Octane",
+        "Swamp Molly",
+        "Luke's Love Story",
+        "The Big Heist",
+        "Limo One Is Missing",
+        "Deputy Dukes",
+        "Money to Burn",
+        "Route 7-11",
+        "Double Sting"
+      ],
+      2: [
+        "Days of Shine and Roses",
+        "Gold Fever",
+        "The Rustlers",
+        "The Meeting",
+        "Road Pirates",
+        "The Ghost of General Lee",
+        "Dukes Meet Cale Yarborough",
+        "Hazzard Connection",
+        "Witness for the Persecution",
+        "Granny Annie",
+        "People's Choice",
+        "Arrest Jesse Duke",
+        "Duke of Duke",
+        "The Runaway",
+        "Follow That Still",
+        "Treasure of Hazzard",
+        "Officer Daisy Duke",
+        "Find Loretta Lynn",
+        "Jude Emery",
+        "Return of the Ridge Raiders",
+        "Mason Dixon's Girls",
+        "R.I.P. Henry Flatt",
+        "Southern Comfurts"
+      ],
+      3: [
+        "Carnival of Thrills",
+        "Enos Strate to the Top",
+        "The Hazzardville Horror",
+        "And in This Corner, Luke Duke",
+        "The Late J.D. Hogg",
+        "Uncle Boss",
+        "Baa, Baa, White Sheep",
+        "Mrs. Daisy Hogg",
+        "The Great Santa Claus Chase",
+        "Good Neighbors Duke",
+        "State of Siege",
+        "The Legacy",
+        "Duke vs. Duke",
+        "My Son, Bo Hogg",
+        "To Catch a Duke",
+        "Along Came a Duke",
+        "Bye, Bye, Boss",
+        "The Great Hazzard Hijack",
+        "The Hack of Hazzard",
+        "The Canterbury Crock",
+        "My Favorite Uncle",
+        "Double Dukes",
+        "Diamonds in the Rough"
+      ],
+      4: [
+        "Mrs. Rosco P. Coltrane",
+        "The Theft of the General Lee",
+        "The Hazzardville Horror (Part 1)",
+        "The Hazzardville Horror (Part 2)",
+        "Coltrane vs. Duke",
+        "The Fugitive",
+        "The Great Insurance Scam",
+        "Dear Diary",
+        "New Deputy in Town",
+        "Birds Gotta Fly",
+        "Bad Day in Hazzard",
+        "Miss Tri-Counties",
+        "Sadie Hogg Day",
+        "10 Million Dollar Sheriff (Part 1)",
+        "10 Million Dollar Sheriff (Part 2)",
+        "Trouble at Cooter's",
+        "Goodbye, General Lee",
+        "Cletus Falls in Love",
+        "Hughie Hogg Strikes Again",
+        "Dukes in Danger",
+        "Shine On Hazzard Moon",
+        "Pin the Tail on the Dukes",
+        "Miz Tisdale on the Lam",
+        "Nothin' But the Truth",
+        "The Sound of Music - Hazzard Style",
+        "The Law and Jesse Duke",
+        "Dukes in Hollywood"
+      ],
+      5: [
+        "The New Dukes",
+        "Dukes Strike It Rich",
+        "Lawman of the Year",
+        "Coy Meets Girl",
+        "The Hazzardgate Tape",
+        "Big Daddy",
+        "Vance's Lady",
+        "Hazzard Hustle",
+        "Enos in Trouble",
+        "The Great Santa Claus Chase",
+        "A Little Game of Pool",
+        "The Treasure of Soggy Marsh",
+        "The Revenge of Hughie Hogg",
+        "The Return of the Green Hornet",
+        "Witness: Jesse Duke",
+        "Welcome Back, Bo 'n' Luke",
+        "Big Brothers, Duke",
+        "Ding, Dong, the Boss Is Dead",
+        "Coy vs. Vance",
+        "Too Many Roscos",
+        "Brother, Can You Spare a Duke?",
+        "A Boy's Best Friend"
+      ],
+      6: [
+        "Lulu's Gone Away",
+        "A Baby for the Dukes",
+        "Too Many Roscos",
+        "Brotherly Love",
+        "The Boar's Nest Bears",
+        "Boss Behind Bars",
+        "A Boy's Best Friend",
+        "The Ransom of Hazzard County",
+        "Cooter's Girl",
+        "Daisy's Shotgun Wedding",
+        "Enos's Last Chance",
+        "High Flyin' Dukes",
+        "Cooter's Confession",
+        "Undercover Dukes (Part 1)",
+        "Undercover Dukes (Part 2)",
+        "How to Succeed in Hazzard",
+        "Close Call for Cooter",
+        "The Fortune Tellers",
+        "Cletus's Big Date",
+        "The Return of the Ridge Raiders",
+        "Play It Again, Luke",
+        "Stranger in Town"
+      ],
+      7: [
+        "Happy Birthday, General Lee",
+        "Welcome, Waylon Jennings",
+        "Cale Yarborough Comes to Hazzard",
+        "Danger on the Hazzard Express",
+        "Sittin' Dukes",
+        "Sky Bandits Over Hazzard",
+        "The Haunting of J.D. Hogg",
+        "When You Wish Upon a Hogg",
+        "Strange Visitor to Hazzard",
+        "Enos and Daisy's Wedding",
+        "Opening Night at the Boar's Nest",
+        "The Great Hazzard Hijack",
+        "Sheriff Rosco's Last Stand",
+        "Cooter's Big Race",
+        "A Fistful of Dukes",
+        "The Revenge of the Ridge Raiders",
+        "Go West, Young Dukes"
+      ]
+    };
+
     const STORAGE_KEY = "dukes_player_state_v1";
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     if (!state.seasonIds) state.seasonIds = { ...DEFAULT_SEASONS };
@@ -549,175 +713,4 @@
         if (val) state.seasonIds[s] = val;
       }
       saveState();
-      loadSeason(state.currentSeason, false);
-    }
-
-    function resetCustomIds() {
-      state.seasonIds = { ...DEFAULT_SEASONS };
-      saveState();
-      renderIdEditor();
-      loadSeason(state.currentSeason, false);
-    }
-
-    function toggleAutoPlay() {
-      state.autoPlay = !state.autoPlay;
-      saveState();
-      updateAutoPlayBtn();
-    }
-
-    function updateAutoPlayBtn() {
-      const btn = document.getElementById("autoPlayBtn");
-      btn.textContent = `Auto-Play: ${state.autoPlay ? "ON" : "OFF"}`;
-      btn.classList.toggle("active", state.autoPlay);
-    }
-
-    async function loadSeason(seasonNum, autoResume) {
-      state.currentSeason = seasonNum;
-      saveState();
-      renderSeasonTabs();
-
-      const itemId = state.seasonIds[seasonNum];
-      episodeGrid.innerHTML = "";
-      statusBox.style.display = "block";
-      statusBox.textContent = `Revving up Season ${seasonNum} from Internet Archive...`;
-
-      try {
-        const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(itemId)}`);
-        if (!res.ok) throw new Error("Archive item not found");
-        const data = await res.json();
-
-        if (!data.files || !Array.isArray(data.files)) {
-          throw new Error("No files found for this Archive item ID");
-        }
-
-        let mp4s = data.files.filter(f => {
-          if (!f.name || !f.name.toLowerCase().endsWith(".mp4")) return false;
-          const len = parseFloat(f.length || "0");
-          const sizeMB = parseFloat(f.size || "0") / (1024 * 1024);
-          if (len > 0) return len >= 2200 && len <= 4000;
-          return sizeMB >= 180 && sizeMB <= 500;
-        });
-
-        mp4s.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-
-        if (mp4s.length === 0) {
-          statusBox.innerHTML = `No individual episode MP4s matched for <strong>${itemId}</strong>.<br>Open <em>Hazzard Garage: Edit Internet Archive Season Item IDs</em> below to verify the Season ${seasonNum} URL slug from archive.org.`;
-          return;
-        }
-
-        currentEpisodes = mp4s.map((f, idx) => {
-          const mins = f.length ? Math.round(parseFloat(f.length) / 60) : null;
-          const sPad = String(seasonNum).padStart(2, "0");
-          const ePad = String(idx + 1).padStart(2, "0");
-          const customThumb = `assets/Episodes/s${sPad}e${ePad}.jpg`;
-          const fallbackThumb = `assets/covers/season${seasonNum}.jpg`;
-
-          return {
-            epNum: idx + 1,
-            fileName: f.name,
-            duration: mins ? `${mins} min` : "MP4",
-            url: `https://archive.org/download/${encodeURIComponent(itemId)}/${f.name.split("/").map(encodeURIComponent).join("/")}`,
-            thumb: customThumb,
-            fallbackThumb: fallbackThumb
-          };
-        });
-
-        statusBox.style.display = "none";
-        renderEpisodes();
-
-        if (autoResume && typeof state.lastEpisodeIdx === "number" && currentEpisodes[state.lastEpisodeIdx]) {
-          playEpisode(state.lastEpisodeIdx, false);
-        }
-      } catch (err) {
-        statusBox.innerHTML = `Could not load Season ${seasonNum} (<strong>${itemId}</strong>).<br>Check your Wi-Fi or update the Season ${seasonNum} Archive ID in Hazzard Garage below.`;
-      }
-    }
-
-    function renderEpisodes() {
-      episodeGrid.innerHTML = "";
-      currentEpisodes.forEach((ep, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "ep-btn";
-        if (idx === currentIndex && state.playingSeason === state.currentSeason) {
-          btn.classList.add("active");
-        }
-        const savedSec = state.progress[ep.url] || 0;
-        const resumeNote = savedSec > 15 ? ` • Resume ${formatTime(savedSec)}` : "";
-
-        btn.innerHTML = `
-          <div class="ep-thumb-wrap">
-            <img class="ep-thumb" src="${ep.thumb}" alt="Episode ${ep.epNum}" loading="lazy"
-                 onerror="if (this.src !== '${ep.fallbackThumb}') { this.src='${ep.fallbackThumb}'; } else { this.style.display='none'; }" />
-            <span class="ep-badge">${ep.duration}</span>
-          </div>
-          <div class="ep-info">
-            <span class="ep-num">★ Season ${state.currentSeason} • Episode ${ep.epNum}</span>
-            <span class="ep-name">Episode ${ep.epNum}</span>
-            <span class="ep-meta">${resumeNote ? resumeNote.replace(' • ', '') : 'Click to play'}</span>
-          </div>
-        `;
-        btn.onclick = () => playEpisode(idx, true);
-        episodeGrid.appendChild(btn);
-      });
-    }
-
-    function playEpisode(idx, shouldPlay) {
-      const ep = currentEpisodes[idx];
-      if (!ep) return;
-
-      currentIndex = idx;
-      state.playingSeason = state.currentSeason;
-      state.lastEpisodeIdx = idx;
-      saveState();
-
-      video.src = ep.url;
-      nowPlaying.innerHTML = `<span class="cb-tag">ON AIR</span>Season ${state.currentSeason}, Episode ${ep.epNum} (${ep.fileName})`;
-
-      const savedTime = state.progress[ep.url] || 0;
-      video.onloadedmetadata = () => {
-        if (savedTime > 15 && savedTime < video.duration - 30) {
-          video.currentTime = savedTime;
-        }
-        if (shouldPlay) video.play().catch(() => {});
-      };
-
-      renderEpisodes();
-    }
-
-    function playAdjacent(delta) {
-      if (!currentEpisodes.length) return;
-      const next = currentIndex + delta;
-      if (next >= 0 && next < currentEpisodes.length) {
-        playEpisode(next, true);
-      }
-    }
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? "0" : ""}${s}`;
-    }
-
-    video.addEventListener("timeupdate", () => {
-      if (currentIndex >= 0 && currentEpisodes[currentIndex]) {
-        state.progress[currentEpisodes[currentIndex].url] = Math.floor(video.currentTime);
-        if (Math.floor(video.currentTime) % 10 === 0) saveState();
-      }
-    });
-
-    video.addEventListener("ended", () => {
-      if (currentIndex >= 0 && currentEpisodes[currentIndex]) {
-        delete state.progress[currentEpisodes[currentIndex].url];
-        saveState();
-      }
-      if (state.autoPlay) {
-        playAdjacent(1);
-      }
-    });
-
-    updateAutoPlayBtn();
-    renderIdEditor();
-    loadSeason(state.currentSeason, true);
-  </script>
-</body>
-</html>
+      loadSeason(state.currentSeason
