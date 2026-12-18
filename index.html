@@ -713,4 +713,175 @@
         if (val) state.seasonIds[s] = val;
       }
       saveState();
-      loadSeason(state.currentSeason
+    loadSeason(state.currentSeason, false);
+    }
+
+    function resetCustomIds() {
+      state.seasonIds = { ...DEFAULT_SEASONS };
+      saveState();
+      renderIdEditor();
+      loadSeason(state.currentSeason, false);
+    }
+
+    function toggleAutoPlay() {
+      state.autoPlay = !state.autoPlay;
+      saveState();
+      updateAutoPlayBtn();
+    }
+
+    function updateAutoPlayBtn() {
+      const btn = document.getElementById("autoPlayBtn");
+      btn.textContent = `Auto-Play: ${state.autoPlay ? "ON" : "OFF"}`;
+      btn.classList.toggle("active", state.autoPlay);
+    }
+
+    async function loadSeason(seasonNum, autoResume) {
+      state.currentSeason = seasonNum;
+      saveState();
+      renderSeasonTabs();
+
+      const itemId = state.seasonIds[seasonNum];
+      episodeGrid.innerHTML = "";
+      statusBox.style.display = "block";
+      statusBox.textContent = `Revving up Season ${seasonNum} from Internet Archive...`;
+
+      try {
+        const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(itemId)}`);
+        if (!res.ok) throw new Error("Archive item not found");
+        const data = await res.json();
+
+        if (!data.files || !Array.isArray(data.files)) {
+          throw new Error("No files found for this Archive item ID");
+        }
+
+        let mp4s = data.files.filter(f => {
+          if (!f.name || !f.name.toLowerCase().endsWith(".mp4")) return false;
+          const len = parseFloat(f.length || "0");
+          const sizeMB = parseFloat(f.size || "0") / (1024 * 1024);
+          if (len > 0) return len >= 2200 && len <= 4000;
+          return sizeMB >= 180 && sizeMB <= 500;
+        });
+
+        mp4s.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+        if (mp4s.length === 0) {
+          statusBox.innerHTML = `No individual episode MP4s matched for <strong>${itemId}</strong>.<br>Open <em>Hazzard Garage: Edit Internet Archive Season Item IDs</em> below to verify the Season ${seasonNum} URL slug from archive.org.`;
+          return;
+        }
+
+        currentEpisodes = mp4s.map((f, idx) => {
+          const mins = f.length ? Math.round(parseFloat(f.length) / 60) : null;
+          const sPad = String(seasonNum).padStart(2, "0");
+          const ePad = String(idx + 1).padStart(2, "0");
+          const customThumb = `assets/Episodes/s${sPad}e${ePad}.jpg`;
+          const fallbackThumb = `assets/covers/season${seasonNum}.jpg`;
+
+          return {
+            epNum: idx + 1,
+            fileName: f.name,
+            duration: mins ? `${mins} min` : "MP4",
+            url: `https://archive.org/download/${encodeURIComponent(itemId)}/${f.name.split("/").map(encodeURIComponent).join("/")}`,
+            thumb: customThumb,
+            fallbackThumb: fallbackThumb
+          };
+        });
+
+        statusBox.style.display = "none";
+        renderEpisodes();
+
+        if (autoResume && typeof state.lastEpisodeIdx === "number" && currentEpisodes[state.lastEpisodeIdx]) {
+          playEpisode(state.lastEpisodeIdx, false);
+        }
+      } catch (err) {
+        statusBox.innerHTML = `Could not load Season ${seasonNum} (<strong>${itemId}</strong>).<br>Check your Wi-Fi or update the Season ${seasonNum} Archive ID in Hazzard Garage below.`;
+      }
+    }
+
+    function renderEpisodes() {
+      episodeGrid.innerHTML = "";
+      currentEpisodes.forEach((ep, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "ep-btn";
+        if (idx === currentIndex && state.playingSeason === state.currentSeason) {
+          btn.classList.add("active");
+        }
+        const savedSec = state.progress[ep.url] || 0;
+        const resumeNote = savedSec > 15 ? ` • Resume ${formatTime(savedSec)}` : "";
+
+        btn.innerHTML = `
+          <div class="ep-thumb-wrap">
+            <img class="ep-thumb" src="${ep.thumb}" alt="Episode ${ep.epNum}" loading="lazy"
+                 onerror="if (this.src !== '${ep.fallbackThumb}') { this.src='${ep.fallbackThumb}'; } else { this.style.display='none'; }" />
+            <span class="ep-badge">${ep.duration}</span>
+          </div>
+          <div class="ep-info">
+            <span class="ep-num">★ Season ${state.currentSeason} • Episode ${ep.epNum}</span>
+            <span class="ep-name">${(EPISODE_TITLES[state.currentSeason] && EPISODE_TITLES[state.currentSeason][idx]) || `Episode ${ep.epNum}`}</span>
+            <span class="ep-meta">${resumeNote ? resumeNote.replace(' • ', '') : 'Click to play'}</span>
+          </div>
+        `;
+        btn.onclick = () => playEpisode(idx, true);
+        episodeGrid.appendChild(btn);
+      });
+    }
+
+    function playEpisode(idx, shouldPlay) {
+      const ep = currentEpisodes[idx];
+      if (!ep) return;
+
+      currentIndex = idx;
+      state.playingSeason = state.currentSeason;
+      state.lastEpisodeIdx = idx;
+      saveState();
+
+      video.src = ep.url;
+      nowPlaying.innerHTML = `<span class="cb-tag">ON AIR</span>Season ${state.currentSeason}, Episode ${ep.epNum} (${ep.fileName})`;
+
+      const savedTime = state.progress[ep.url] || 0;
+      video.onloadedmetadata = () => {
+        if (savedTime > 15 && savedTime < video.duration - 30) {
+          video.currentTime = savedTime;
+        }
+        if (shouldPlay) video.play().catch(() => {});
+      };
+
+      renderEpisodes();
+    }
+
+    function playAdjacent(delta) {
+      if (!currentEpisodes.length) return;
+      const next = currentIndex + delta;
+      if (next >= 0 && next < currentEpisodes.length) {
+        playEpisode(next, true);
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    video.addEventListener("timeupdate", () => {
+      if (currentIndex >= 0 && currentEpisodes[currentIndex]) {
+        state.progress[currentEpisodes[currentIndex].url] = Math.floor(video.currentTime);
+        if (Math.floor(video.currentTime) % 10 === 0) saveState();
+      }
+    });
+
+    video.addEventListener("ended", () => {
+      if (currentIndex >= 0 && currentEpisodes[currentIndex]) {
+        delete state.progress[currentEpisodes[currentIndex].url];
+        saveState();
+      }
+      if (state.autoPlay) {
+        playAdjacent(1);
+      }
+    });
+
+    updateAutoPlayBtn();
+    renderIdEditor();
+    loadSeason(state.currentSeason, true);
+  </script>
+</body>
+</html>
