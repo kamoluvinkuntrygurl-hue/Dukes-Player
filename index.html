@@ -441,6 +441,24 @@
       <button onclick="saveCustomIds()">Save & Reload Season</button>
       <button onclick="resetCustomIds()">Reset Defaults</button>
     </div>
+    <!-- Local MP4 Picker for Season 2 -->
+<div style="margin: 12px 0; text-align: center;">
+  <label for="localS2Picker" style="cursor:pointer; padding:8px 14px; background:#e85d04; color:#fff; border-radius:6px; font-weight:bold;">
+    Load Local Season 2 MP4s
+  </label>
+  <input id="localS2Picker" type="file" accept="video/mp4" multiple style="display:none;" onchange="
+    const files = Array.from(this.files).sort((a, b) => a.name.localeCompare(b.name));
+    if (!files.length) return;
+    const videoEl = document.querySelector('video');
+    if (videoEl) {
+      videoEl.src = URL.createObjectURL(files[0]);
+      videoEl.load();
+      videoEl.play().catch(err => alert('Click the Play button on the video!'));
+    } else {
+      alert('Could not find video player on page.');
+    }
+  " />
+</div>
    <!-- Local MP4 Picker for Season 2 -->
 <div style="margin: 12px 0; text-align: center;">
   <label for="localS2Picker" style="cursor:pointer; padding:8px 14px; background:#e85d04; color:#fff; border-radius:6px; font-weight:bold;">
