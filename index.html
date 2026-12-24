@@ -451,7 +451,7 @@
     if (!files.length) return;
     const videoEl = document.querySelector('video');
     if (videoEl) {
-      videoEl.src = URL.createObjectURL(files[0]);
+      videoEl.src = webkitURL.createObjectURL(files[0]);
       videoEl.load();
       videoEl.play().catch(err => alert('Click the Play button on the video!'));
     } else {
