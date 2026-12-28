@@ -789,7 +789,7 @@
           throw new Error("No files found for this Archive item ID");
         }
 
-        let mp4s = data.files.filter(f => {
+      let mp4s = data.files.filter(f => {
   if (!f.name || !f.name.toLowerCase().endsWith(".mp4")) return false;
   if (f.name.toLowerCase().endsWith(".ia.mp4")) return false;
   const len = parseFloat(f.length || "0");
@@ -805,9 +805,6 @@ mp4s.sort((a, b) => {
   };
   return getEp(a.name) - getEp(b.name);
 });
-  const getEp = (name) => {
-    const m = name.match(/[Ee]\s*(\d+)/);
-    return m ? parseInt(m[1], 10) : 999;
   };
   return getEp(a.name) - getEp(b.name);
 });
