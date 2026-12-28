@@ -797,8 +797,13 @@
           return sizeMB >= 180 && sizeMB <= 500;
         });
 
-        mp4s.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-
+       mp4s.sort((a, b) => {
+  const getEp = (name) => {
+    const m = name.match(/[Ee]\s*(\d+)/);
+    return m ? parseInt(m[1], 10) : 999;
+  };
+  return getEp(a.name) - getEp(b.name);
+});
         if (mp4s.length === 0) {
           statusBox.innerHTML = `No individual episode MP4s matched for <strong>${itemId}</strong>.<br>Open <em>Hazzard Garage: Edit Internet Archive Season Item IDs</em> below to verify the Season ${seasonNum} URL slug from archive.org.`;
           return;
