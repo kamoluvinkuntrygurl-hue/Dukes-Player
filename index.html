@@ -805,9 +805,7 @@ mp4s.sort((a, b) => {
   };
   return getEp(a.name) - getEp(b.name);
 });
-  };
-  return getEp(a.name) - getEp(b.name);
-});
+
         if (mp4s.length === 0) {
           statusBox.innerHTML = `No individual episode MP4s matched for <strong>${itemId}</strong>.<br>Open <em>Hazzard Garage: Edit Internet Archive Season Item IDs</em> below to verify the Season ${seasonNum} URL slug from archive.org.`;
           return;
