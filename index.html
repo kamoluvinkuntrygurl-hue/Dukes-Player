@@ -799,12 +799,19 @@
 });
 
 mp4s.sort((a, b) => {
-  const getEp = (name) => {
-    const m = name.match(/[Ee]\s*(\d+)/);
-    return m ? parseInt(m[1], 10) : 999;
-  };
-  return getEp(a.name) - getEp(b.name);
-});
+        const getOrder = (name) => {
+          const s = name.toUpperCase();
+          const discEp = s.match(/D(\d+)[A-Z_ -]*(\d+)/);
+          if (discEp) {
+            return parseInt(discEp[1], 10) * 100 + parseInt(discEp[2], 10);
+          }
+          const ep = s.match(/(?:S\d+)?[Ee]\s*(\d+)/);
+          if (ep) return parseInt(ep[1], 10);
+          const num = s.match(/(\d+)/);
+          return num ? parseInt(num[1], 10) : 9999;
+        };
+        return getOrder(a.name) - getOrder(b.name);
+      });
 
         if (mp4s.length === 0) {
           statusBox.innerHTML = `No individual episode MP4s matched for <strong>${itemId}</strong>.<br>Open <em>Hazzard Garage: Edit Internet Archive Season Item IDs</em> below to verify the Season ${seasonNum} URL slug from archive.org.`;
