@@ -791,26 +791,31 @@
 
       let mp4s = data.files.filter(f => {
   if (!f.name || !f.name.toLowerCase().endsWith(".mp4")) return false;
-  if (f.name.toLowerCase().endsWith(".ia.mp4")) return false;
-  const len = parseFloat(f.length || "0");
-  const sizeMB = parseFloat(f.size || "0") / (1024 * 1024);
-  if (len > 0) return len >= 2200 && len <= 4000;
-  return sizeMB >= 180 && sizeMB <= 500;
-});
+ if (f.name.toLowerCase().endsWith(".ia.mp4")) return false;
+        const sizeMB = parseFloat(f.size || "0") / (1024 * 1024);
+        return sizeMB >= 180 && sizeMB <= 500;
+      });
 
-mp4s.sort((a, b) => {
-        const getOrder = (name) => {
-          const s = name.toUpperCase();
-          const discEp = s.match(/D(\d+)[A-Z_ -]*(\d+)/);
-          if (discEp) {
-            return parseInt(discEp[1], 10) * 100 + parseInt(discEp[2], 10);
-          }
-          const ep = s.match(/(?:S\d+)?[Ee]\s*(\d+)/);
-          if (ep) return parseInt(ep[1], 10);
-          const num = s.match(/(\d+)/);
-          return num ? parseInt(num[1], 10) : 9999;
+      const sideRank = {
+        D1A: 1, D1B: 2,
+        D2A: 3, D2B: 4,
+        D3A: 5, D3B: 6,
+        D4A: 7, D4B: 8
+      };
+
+      mp4s.sort((a, b) => {
+        const parseFile = (name) => {
+          const upper = name.toUpperCase();
+          const m = upper.match(/_(D[1-4][AB])(\d*)\.MP4$/);
+          if (!m) return [999, 999];
+          const side = sideRank[m[1]] ?? 999;
+          const part = m[2] ? parseInt(m[2], 10) : 0;
+          return [side, part];
         };
-        return getOrder(a.name) - getOrder(b.name);
+        const [sideA, partA] = parseFile(a.name);
+        const [sideB, partB] = parseFile(b.name);
+        if (sideA !== sideB) return sideA - sideB;
+        return partA - partB;
       });
 
         if (mp4s.length === 0) {
