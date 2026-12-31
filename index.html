@@ -521,7 +521,8 @@
         "Southern Comfurts"
       ],
      3: [
-  "Carnival of Thrills",
+  "Carnival of Thrills (Part 1)",
+"Carnival of Thrills (Part 2)",
   "Enos Strate to the Top",
   "The Hazzardville Horror",
   "And in This Corner, Luke Duke",
@@ -815,8 +816,43 @@
         const [sideB, partB] = parseFile(b.name);
         if (sideA !== sideB) return sideA - sideB;
         return partA - partB;
-      });
+      }); 
+        
+// Season 3: Verified regular episodes only
+if (seasonNum === 3) {
+  const season3Files = [
+    "D1A8",
+    "D1A9",
+    "D1A10",
+    "D1B8",
+    "D1B9",
+    "D2A8",
+    "D2A9",
+    "D2A10",
+    "D2B8",
+    "D2B9",
+    "D2B10",
+    "D3A8",
+    "D3A9",
+    "D3A10",
+    "D3B8",
+    "D3B9",
+    "D3B10",
+    "D4A8",
+    "D4A9",
+    "D4A10",
+    "D4B8",
+    "D4B9",
+    "D4B10"
+  ];
 
+  mp4s = season3Files
+    .map(code => mp4s.find(f =>
+      f.name.toUpperCase() ===
+      `DUKES_OF_HAZZARD_S3_${code}.MP4`
+    ))
+    .filter(Boolean);
+}
         if (mp4s.length === 0) {
           statusBox.innerHTML = `No individual episode MP4s matched for <strong>${itemId}</strong>.<br>Open <em>Hazzard Garage: Edit Internet Archive Season Item IDs</em> below to verify the Season ${seasonNum} URL slug from archive.org.`;
           return;
